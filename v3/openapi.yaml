@@ -425,6 +425,8 @@ paths:
       summary: Get all connections
       description: Gets all connections (and their sections) in the job.
       x-average-token-cost: 127
+      parameters:
+        - $ref: '#/components/parameters/IncludeLength'
       responses:
         '200':
           description: Array of connections.
@@ -467,6 +469,7 @@ paths:
       description: Gets the connection and its sections. Pass `include_mr_directives` or `include_mr_directives_by_company` to add `mr_directives` to each section.
       x-average-token-cost: 1
       parameters:
+        - $ref: '#/components/parameters/IncludeLength'
         - $ref: '#/components/parameters/IncludeMrDirectives'
         - $ref: '#/components/parameters/IncludeMrDirectivesByCompany'
       responses:
@@ -1390,6 +1393,14 @@ components:
       in: query
       description: If `"true"`, the resource is only updated if it exists (no creation).
       schema: { type: string, enum: ['true', 'false'] }
+    IncludeLength:
+      name: includeLength
+      in: query
+      description: >
+        If `"true"`, include `connection_length` in feet on each returned connection.
+        The length follows the connection's breakpoints, if any. Omit the parameter
+        or pass `"false"` to leave the field out.
+      schema: { type: string, enum: ['true', 'false'] }
     IncludeMrViolations:
       name: include_mr_violations
       in: query
@@ -1753,6 +1764,9 @@ components:
         breakpoints:
           $ref: '#/components/schemas/Breakpoints'
           description: 'Polyline geometry (present when set): array of [latitude, longitude] pairs.'
+        connection_length:
+          type: number
+          description: Length in feet along the connection's polyline, included on GET only when `includeLength=true`.
         sections: { type: object, additionalProperties: { $ref: '#/components/schemas/Section' } }
     ConnectionResponse:
       allOf:

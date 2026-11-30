@@ -29,6 +29,12 @@ Path parameters:
 | --- | --- | --- |
 | `job_id` | string | Id of the job. |
 
+Query parameters:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `includeLength` | `true` \| `false` | If `"true"`, include `connection_length` in feet on each returned connection. The length follows the connection's breakpoints, if any. Omit the parameter or pass `"false"` to leave the field out. |
+
 ### Create a connection
 
 ```sh
@@ -74,6 +80,7 @@ Query parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
+| `includeLength` | `true` \| `false` | If `"true"`, include `connection_length` in feet on each returned connection. The length follows the connection's breakpoints, if any. Omit the parameter or pass `"false"` to leave the field out. |
 | `include_mr_directives` | `true` \| `false` | If `"true"`, add an `mr_directives` object to each returned node/section holding a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
 | `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, add an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
 
