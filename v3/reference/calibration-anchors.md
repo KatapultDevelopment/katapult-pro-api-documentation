@@ -40,7 +40,7 @@ POST https://katapultpro.com/api/v3/jobs/{job_id}/photos/{photo_id}/calibration_
 
 **Average token cost:** 435
 
-Adding or modifying anchor calibration points always un-calibrates the photo (removes `stick_align`). Viewing the photo in Katapult Pro recalibrates it from the updated points.
+Adding or modifying anchor calibration points always un-calibrates the photo (removes `stick_align`). Viewing the photo in Katapult Pro recalibrates it from the updated points. This write may fail if the photo is not associated with a node or section.
 
 Path parameters:
 
@@ -80,6 +80,8 @@ POST https://katapultpro.com/api/v3/jobs/{job_id}/photos/{photo_id}/calibration_
 
 **Average token cost:** 2691
 
+This write may fail if the photo is not associated with a node or section.
+
 Path parameters:
 
 | Parameter | Type | Description |
@@ -108,6 +110,8 @@ DELETE https://katapultpro.com/api/v3/jobs/{job_id}/photos/{photo_id}/calibratio
 ```
 
 **Average token cost:** 685
+
+This write may fail if the photo is not associated with a node or section.
 
 Path parameters:
 

@@ -792,6 +792,8 @@ paths:
         `400 invalid_request`. A `parent_id` that names no element on the photo
         returns `404 not_found`. See
         [nesting photo elements](../concepts/complex-parameters.md#nesting-photo-elements-parent_id-and-trace_id).
+        This write may fail if the photo is not associated with a node or
+        section.
       x-average-token-cost: 515
       requestBody:
         required: true
@@ -837,6 +839,8 @@ paths:
         `400 invalid_request`. Moving a point element to the top level
         (`parent_id: null`) requires `pixel_selection` in the same request. See
         [nesting photo elements](../concepts/complex-parameters.md#nesting-photo-elements-parent_id-and-trace_id).
+        This write may fail if the photo is not associated with a node or
+        section.
       x-average-token-cost: 994
       parameters:
         - $ref: '#/components/parameters/OnlyIfExists'
@@ -859,6 +863,8 @@ paths:
       description: >
         Deletes the element and any elements nested under it. Returns
         `404 not_found` if no element with the id exists on the photo.
+        This write may fail if the photo is not associated with a node or
+        section.
       x-average-token-cost: 933
       responses:
         '200':
@@ -897,7 +903,8 @@ paths:
       description: >
         Adding or modifying anchor calibration points always un-calibrates the
         photo (removes `stick_align`). Viewing the photo in Katapult Pro
-        recalibrates it from the updated points.
+        recalibrates it from the updated points. This write may fail if the
+        photo is not associated with a node or section.
       x-average-token-cost: 435
       requestBody:
         required: true
@@ -933,6 +940,9 @@ paths:
       tags: [Calibration Anchors]
       operationId: updateCalibrationAnchor
       summary: Update a calibration anchor
+      description: >
+        This write may fail if the photo is not associated with a node or
+        section.
       x-average-token-cost: 2691
       parameters:
         - $ref: '#/components/parameters/OnlyIfExists'
@@ -952,6 +962,9 @@ paths:
       tags: [Calibration Anchors]
       operationId: deleteCalibrationAnchor
       summary: Delete a calibration anchor
+      description: >
+        This write may fail if the photo is not associated with a node or
+        section.
       x-average-token-cost: 685
       responses:
         '200':
