@@ -4,15 +4,17 @@ Welcome to the Katapult Pro API!
 
 ## Versions
 - **[Katapult Pro API v3](v3/README.md) — current, recommended for new integrations**
-- [Katapult Pro API v2](v2/DocumentationV2.MD) — legacy (supported)
-- [Katapult Pro API v1](https://documenter.getpostman.com/view/9081167/SVtVV93W) — legacy
+- [Katapult Pro API v2](v2/DocumentationV2.MD) — deprecated effective January 1, 2027. Existing integrations can continue to use v2, but should migrate to v3.
+- [Katapult Pro API v1 documentation](https://documenter.getpostman.com/view/9081167/SVtVV93W) — v1 will no longer be available after December 31, 2026, at 11:59 PM EST.
 
-New integrations should use **v3**. It adds a per-minute token bucket and
-publishes per-call costs; v2 and v3 share token charges and the enforced company
-monthly limit. v3 also adds consistent response/error envelopes, granular
-per-entity endpoints, new resources (photo elements, calibration anchors,
-traces, models, users), and a machine-readable OpenAPI spec. See the
-[v3 docs](v3/README.md).
+New integrations should use **v3**. For help migrating from v1 or v2, see the
+[v3 getting-started guide](v3/guides/getting-started.md).
+
+**v3 lets you read and update individual nodes, connections, and sections without
+fetching or rewriting the entire job.** It also adds access to photo elements,
+calibration anchors, traces, models, and users, along with consistent success
+and error responses and a machine-readable [OpenAPI spec](v3/openapi.yaml).
+For token costs and limits, see [Rate Limits & Tokens](v3/rate-limits.md).
 
 ## Introduction
 
@@ -24,18 +26,16 @@ The Katapult Pro API is a [RESTful](https://en.wikipedia.org/wiki/REST) API that
 
 ### Authentication
 
-To get started with the Katapult Pro API, you will need to obtain an API key. This key is used to authenticate your requests and ensure that only authorized users can access your data. Obtaining an API is done in different ways depending on the version of the API you are using.
-- For v2 and v3, see the [API Key generation guide](v2/DocumentationV2.MD#api-key-generation).
-- For v1, contact [Katapult Pro support](mailto:support@katapultengineering.com).
+To get started with the Katapult Pro API, you will need to obtain an API key. This key is used to authenticate your requests and ensure that only authorized users can access your data. For v2 and v3, see the [API Key generation guide](v2/DocumentationV2.MD#api-key-generation).
 
 ### Usage
 
-Once you have your API key, you can start making requests to the Katapult Pro API. Our API versions are hosted at:
+Once you have your API key, you can start making requests to the Katapult Pro API. Use the v3 base URL for new integrations:
 ```sh
 https://katapultpro.com/api/v3
-https://katapultpro.com/api/v2
-https://katapultpro.com/api/v1
 ```
+
+Existing v2 integrations use `https://katapultpro.com/api/v2`.
 
 Private server users should use their private server domain instead of katapultpro.com.
 
