@@ -26,7 +26,7 @@ The Katapult Pro API is a [RESTful](https://en.wikipedia.org/wiki/REST) API that
 
 ### Authentication
 
-To get started with the Katapult Pro API, you will need to obtain an API key. This key is used to authenticate your requests and ensure that only authorized users can access your data. For v2 and v3, see the [API Key generation guide](v2/DocumentationV2.MD#api-key-generation).
+To authenticate requests to Katapult Pro API v2 or v3, follow the guide to [obtaining an API key](obtaining-an-api-key.md).
 
 ### Usage
 

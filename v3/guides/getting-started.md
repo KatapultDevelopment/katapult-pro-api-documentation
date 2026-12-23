@@ -10,9 +10,8 @@ find out where to go next.
 
 ## 1. Generate an API key
 
-Generate a key from the **API Key** widget on the Katapult Pro home page. Each
-key has its own token bucket, so treat it like a password — keep it out of
-source control and out of shared logs.
+Follow the guide to [obtaining an API key](../../obtaining-an-api-key.md).
+Each key has its own token bucket.
 
 The examples below use `YOUR_API_KEY` as a placeholder; substitute your real
 key.

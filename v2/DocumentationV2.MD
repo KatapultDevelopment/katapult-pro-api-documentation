@@ -20,27 +20,7 @@
 > New to the API? **Start with [v3](../v3/README.md).** The rest of this page
 > documents the legacy v2 API.
 
-## API Key Generation
-The Katapult Pro API key is available for users to generate locally. To generate your own user authenticated API Key, you must have permissions setup to do so by your company Admin. Your company Admin should visit the Admin page in Katapult Pro, click on your user, click "Roles," and grant you API Access.
-
-Once your admin has done so, the user granted API Access should navigate to their Home page in Katapult Pro by either entering the url https://katapultpro.com/home or selecting the App Tray menu and selecting Home. If you're Home page is empty, and you see a message that states "It's feeling lonely,” open the widget library by clicking the "Edit Widgets" button in the top right corner and select the Api Widget from the tray by clicking the blue "+" in the corner of the widget card.
- 
-
-![API Widget](https://github.com/KatapultDevelopment/katapult-pro-api-documentation/blob/main/v2/img/Widget.png)
-
-
-If the API Key area appears blank, then it is the first time that a key is to be generated. If the Generate Key button is pushed, a key will be generated for you. After generating your key, you can either select “Copy Key” or highlight the key data and then paste into your application. For security reasons, there is a 10 second timeout on viewing your key. Once it expires, you will see a button saying “View API Key.” Click this button to view your key again for another 10 seconds. If your key has been compromised, you can regenerate a new one at any time.
-
-
-***Generation Dialog:***  
-
-![Widget Dialog](https://github.com/KatapultDevelopment/katapult-pro-api-documentation/blob/main/v2/img/WidgetDialog.png)
-
-
-***Timeout Dialog:***  
-
-![Timeout Dialog](https://github.com/KatapultDevelopment/katapult-pro-api-documentation/blob/main/v2/img/timeout.png)
-
+See [Obtaining an API Key](../obtaining-an-api-key.md) before making API requests.
 
 ## Rate limit
 V2 uses the same per-call token charges as V3 and shares both of V3’s token limits: the enforced company monthly token limit and the per-minute token bucket (currently advisory). If you use the same API key with both V2 and V3, both draw from the same bucket. See [Rate Limits & Tokens](../v3/rate-limits.md) for per-call costs and token-limit details.
