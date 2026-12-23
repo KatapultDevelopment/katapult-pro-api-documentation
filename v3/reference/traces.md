@@ -8,13 +8,13 @@ Trace attributes are stored as a flat map directly on the trace — see
 <!-- BEGIN GENERATED: Traces -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/jobs/{job_id}/traces`](#get-all-traces) | 175 | Get all traces |
-| `POST` | [`/jobs/{job_id}/traces`](#create-a-trace) | 5802 | Create a trace |
-| `GET` | [`/jobs/{job_id}/traces/{trace_id}`](#get-a-trace) | 2 | Get a trace |
-| `POST` | [`/jobs/{job_id}/traces/{trace_id}`](#update-a-trace) | 7272 | Update a trace |
-| `DELETE` | [`/jobs/{job_id}/traces/{trace_id}`](#delete-a-trace) | 5902 | Delete a trace |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/jobs/{job_id}/traces`](#get-all-traces) | Get all traces |
+| `POST` | [`/jobs/{job_id}/traces`](#create-a-trace) | Create a trace |
+| `GET` | [`/jobs/{job_id}/traces/{trace_id}`](#get-a-trace) | Get a trace |
+| `POST` | [`/jobs/{job_id}/traces/{trace_id}`](#update-a-trace) | Update a trace |
+| `DELETE` | [`/jobs/{job_id}/traces/{trace_id}`](#delete-a-trace) | Delete a trace |
 
 ### Get all traces
 
@@ -22,21 +22,19 @@ Trace attributes are stored as a flat map directly on the trace — see
 GET https://katapultpro.com/api/v3/jobs/{job_id}/traces
 ```
 
-**Average token cost:** 175
-
 Path parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `job_id` | string | Id of the job. |
 
+**Cost guidance:** If you only need one trace and know its ID, fetch it directly instead of listing all traces.
+
 ### Create a trace
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/traces
 ```
-
-**Average token cost:** 5802
 
 Path parameters:
 
@@ -57,8 +55,6 @@ Body fields:
 GET https://katapultpro.com/api/v3/jobs/{job_id}/traces/{trace_id}
 ```
 
-**Average token cost:** 2
-
 Path parameters:
 
 | Parameter | Type | Description |
@@ -71,8 +67,6 @@ Path parameters:
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/traces/{trace_id}
 ```
-
-**Average token cost:** 7272
 
 Path parameters:
 
@@ -99,8 +93,6 @@ Body fields:
 ```sh
 DELETE https://katapultpro.com/api/v3/jobs/{job_id}/traces/{trace_id}
 ```
-
-**Average token cost:** 5902
 
 Path parameters:
 

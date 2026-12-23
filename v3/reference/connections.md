@@ -5,21 +5,19 @@ Connections (spans) between nodes.
 <!-- BEGIN GENERATED: Connections -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/jobs/{job_id}/connections`](#get-all-connections) | 127 | Get all connections |
-| `POST` | [`/jobs/{job_id}/connections`](#create-a-connection) | 17 | Create a connection |
-| `GET` | [`/jobs/{job_id}/connections/{connection_id}`](#get-a-connection) | 1 | Get a connection |
-| `POST` | [`/jobs/{job_id}/connections/{connection_id}`](#update-a-connection) | 18 | Update a connection |
-| `DELETE` | [`/jobs/{job_id}/connections/{connection_id}`](#delete-a-connection) | 2566 | Delete a connection |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/jobs/{job_id}/connections`](#get-all-connections) | Get all connections |
+| `POST` | [`/jobs/{job_id}/connections`](#create-a-connection) | Create a connection |
+| `GET` | [`/jobs/{job_id}/connections/{connection_id}`](#get-a-connection) | Get a connection |
+| `POST` | [`/jobs/{job_id}/connections/{connection_id}`](#update-a-connection) | Update a connection |
+| `DELETE` | [`/jobs/{job_id}/connections/{connection_id}`](#delete-a-connection) | Delete a connection |
 
 ### Get all connections
 
 ```sh
 GET https://katapultpro.com/api/v3/jobs/{job_id}/connections
 ```
-
-**Average token cost:** 127
 
 Gets all connections (and their sections) in the job.
 
@@ -35,13 +33,13 @@ Query parameters:
 | --- | --- | --- |
 | `includeLength` | `true` \| `false` | If `"true"`, include `connection_length` in feet on each returned connection. The length follows the connection's breakpoints, if any. Omit the parameter or pass `"false"` to leave the field out. |
 
+**Cost guidance:** Omit `includeLength` unless you need lengths. If you only need one connection and know its ID, fetch it directly.
+
 ### Create a connection
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/connections
 ```
-
-**Average token cost:** 17
 
 Path parameters:
 
@@ -65,8 +63,6 @@ Body fields:
 GET https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}
 ```
 
-**Average token cost:** 1
-
 Gets the connection and its sections. Pass `include_mr_directives` or `include_mr_directives_by_company` to add `mr_directives` to each section.
 
 Path parameters:
@@ -81,16 +77,14 @@ Query parameters:
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `includeLength` | `true` \| `false` | If `"true"`, include `connection_length` in feet on each returned connection. The length follows the connection's breakpoints, if any. Omit the parameter or pass `"false"` to leave the field out. |
-| `include_mr_directives` | `true` \| `false` | If `"true"`, add an `mr_directives` object to each returned node/section holding a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
-| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, add an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
+| `include_mr_directives` | `true` \| `false` | If `"true"`, adds an `mr_directives` object to each returned node or section with a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives=true` may make the call very expensive. |
+| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, adds an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives_by_company=true` may make the call very expensive. |
 
 ### Update a connection
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}
 ```
-
-**Average token cost:** 18
 
 Path parameters:
 
@@ -122,8 +116,6 @@ Body fields:
 DELETE https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}
 ```
 
-**Average token cost:** 2566
-
 Deletes the connection and all of its sections.
 
 Path parameters:
@@ -132,6 +124,8 @@ Path parameters:
 | --- | --- | --- |
 | `job_id` | string | Id of the job. |
 | `connection_id` | string | Id of the connection. |
+
+**Cost guidance:** Deleting a connection from a job with many photos can be expensive.
 
 <!-- END GENERATED: Connections -->
 

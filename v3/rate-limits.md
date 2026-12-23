@@ -1,7 +1,7 @@
 # Rate Limits & Tokens
 
-The API measures usage in **tokens**. Every call costs tokens, and the cost **scales with how much
-data the call reads and writes** (every call costs at least 1 token). Usage is limited in two ways:
+The API measures usage in **tokens**. A charged call costs at least 1 token. Usage is limited in
+two ways:
 
 | Limit | Scope | Resets | When exceeded |
 | --- | --- | --- | --- |
@@ -22,17 +22,13 @@ Both limits count v2 and v3 API usage, and both are tracked **separately on each
 
 ## Token costs
 
-Because a call's cost depends on the volume of data it touches, there is no single fixed price per
-endpoint. Instead, each endpoint publishes an **average token cost** in its
-[endpoint reference](reference/) (the *Average token cost* column).
+Different API calls have different token costs, which generally scale with the amount of data returned, or the amount processed to fulfill the request.
 
-> **Averages are guidance, not guarantees.** A given call can cost more or less than the average
-> depending on how much data it moves, and **costs and limits are subject to change**. Read your
-> balances from each response's `meta` instead of hardcoding numbers (see
-> [below](#reading-your-token-state)).
-
-As a rule of thumb: reads that return more data, and writes that change more data, cost more. A
-broad list or a large write is far more expensive than a single small read.
+When relevant, **Cost guidance** in the [endpoint reference](README.md#endpoint-reference)
+explains which request options can make a call cheaper or more expensive. Any relative cost
+labels in those notes are not token estimates or caps. Read your balances from each response's
+[`meta`](#reading-your-token-state) rather than hardcoding numbers. The
+[welcome request](README.md#quick-start) is not charged.
 
 Requests that are rejected before they run — for example authentication errors, `server_busy`, or
 [`company_monthly_token_limit_exceeded`](#when-the-monthly-limit-is-reached) — are not charged.

@@ -13,13 +13,13 @@ section; accepted `association_value`s) — see
 <!-- BEGIN GENERATED: Photos -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/jobs/{job_id}/photos`](#get-all-photos) | 1147 | Get all photos |
-| `POST` | [`/jobs/{job_id}/photos`](#upload-a-photo) | 1 | Upload a photo |
-| `GET` | [`/jobs/{job_id}/photos/{photo_id}`](#get-a-photo) | 2 | Get a photo |
-| `GET` | [`/jobs/{job_id}/photos/{photo_id}/url`](#get-a-photo-download-url) | 4 | Get a photo download URL |
-| `POST` | [`/jobs/{job_id}/photos/{photo_id}/associate`](#associate-a-photo-to-an-item) | 1286 | Associate a photo to an item |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/jobs/{job_id}/photos`](#get-all-photos) | Get all photos |
+| `POST` | [`/jobs/{job_id}/photos`](#upload-a-photo) | Upload a photo |
+| `GET` | [`/jobs/{job_id}/photos/{photo_id}`](#get-a-photo) | Get a photo |
+| `GET` | [`/jobs/{job_id}/photos/{photo_id}/url`](#get-a-photo-download-url) | Get a photo download URL |
+| `POST` | [`/jobs/{job_id}/photos/{photo_id}/associate`](#associate-a-photo-to-an-item) | Associate a photo to an item |
 
 ### Get all photos
 
@@ -27,21 +27,19 @@ section; accepted `association_value`s) — see
 GET https://katapultpro.com/api/v3/jobs/{job_id}/photos
 ```
 
-**Average token cost:** 1147
-
 Path parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `job_id` | string | Id of the job. |
 
+**Cost guidance:** If you only need one photo record and know its ID, fetch it directly instead of listing all photos.
+
 ### Upload a photo
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/photos
 ```
-
-**Average token cost:** 1
 
 Uploads a JPEG to the job (without associating it to an item).
 
@@ -59,8 +57,6 @@ Request body: raw `image/jpeg` bytes.
 GET https://katapultpro.com/api/v3/jobs/{job_id}/photos/{photo_id}
 ```
 
-**Average token cost:** 2
-
 Gets the photo record (metadata, not the image bytes — use the `/url` endpoint for a download link).
 
 Path parameters:
@@ -75,8 +71,6 @@ Path parameters:
 ```sh
 GET https://katapultpro.com/api/v3/jobs/{job_id}/photos/{photo_id}/url
 ```
-
-**Average token cost:** 4
 
 Returns a signed URL for downloading the photo image. The URL expires 7 days after it is generated.
 
@@ -94,13 +88,13 @@ Query parameters:
 | `file_size` | string | Image size variant. Defaults to `full`. |
 | `file_type` | string | Image file type. Defaults to `webp`. |
 
+**Cost guidance:** Requesting a full-size file costs more than requesting a smaller variant. For a low-cost request, choose a smaller available `file_size` when it meets your needs. Reuse an unexpired URL when appropriate instead of requesting a new one.
+
 ### Associate a photo to an item
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/photos/{photo_id}/associate
 ```
-
-**Average token cost:** 1286
 
 Associates the photo to (or unassociates it from) a node or a section. Provide `node_id` for a node, or both `connection_id` and `section_id` for a section. Set `association_value` to `null` to unassociate.
 
@@ -119,5 +113,7 @@ Body fields:
 | `connection_id` | string |  | Connection the section is on (with `section_id`). |
 | `section_id` | string |  | Id of the section (with `connection_id`). |
 | `association_value` | `main` \| `true` \| null | ✓ | `'main'`, `true`, or `null` (to unassociate). Note: `false` is not accepted. |
+
+**Cost guidance:** For an already-associated photo, changing its target with `node_id` or with both `connection_id` and `section_id` can be expensive. Removing its association with `association_value: null` can also be expensive.
 
 <!-- END GENERATED: Photos -->

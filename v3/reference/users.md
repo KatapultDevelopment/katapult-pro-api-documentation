@@ -6,21 +6,19 @@ record require **company admin**; you can always read your own record.
 <!-- BEGIN GENERATED: Users -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/users`](#list-all-users) | 186 | List all users |
-| `GET` | [`/users/whoami`](#get-current-user) | 1 | Get current user |
-| `GET` | [`/users/{user_id}`](#get-a-user) | 1 | Get a user |
-| `GET` | [`/users/{user_id}/active_state`](#get-user-active-state) 🔒 | 1 | Get user active state |
-| `POST` | [`/users/{user_id}/active_state`](#set-user-active-state) 🔒 | 1 | Set user active state |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/users`](#list-all-users) | List all users |
+| `GET` | [`/users/whoami`](#get-current-user) | Get current user |
+| `GET` | [`/users/{user_id}`](#get-a-user) | Get a user |
+| `GET` | [`/users/{user_id}/active_state`](#get-user-active-state) 🔒 | Get user active state |
+| `POST` | [`/users/{user_id}/active_state`](#set-user-active-state) 🔒 | Set user active state |
 
 ### List all users
 
 ```sh
 GET https://katapultpro.com/api/v3/users
 ```
-
-**Average token cost:** 186
 
 Lists all users (including external users) in the caller's active company. Requires the caller to be a **company admin**.
 
@@ -30,8 +28,6 @@ Lists all users (including external users) in the caller's active company. Requi
 GET https://katapultpro.com/api/v3/users/whoami
 ```
 
-**Average token cost:** 1
-
 Returns the authenticated caller's own identity — the `uid`, `email`, `user_group` (the caller's active company), and `root_company` tied to the API key. Available to any authenticated caller; no admin required. Useful for confirming which account an API key belongs to.
 
 ### Get a user
@@ -39,8 +35,6 @@ Returns the authenticated caller's own identity — the `uid`, `email`, `user_gr
 ```sh
 GET https://katapultpro.com/api/v3/users/{user_id}
 ```
-
-**Average token cost:** 1
 
 Returns a user's core fields plus their attributes (`metadata`). You can always read your **own** record; reading **another user's** record requires the caller to be a **company admin**.
 
@@ -58,8 +52,6 @@ Path parameters:
 GET https://katapultpro.com/api/v3/users/{user_id}/active_state
 ```
 
-**Average token cost:** 1
-
 Returns the active state of a specific user, including their last updated timestamp, the source of activity (`client` or `api`), the path of the last activity, and the page (`map` or `photos`). Returns `null` if no active state has been recorded. Requires extended API access and a feature flag.
 
 Path parameters:
@@ -75,8 +67,6 @@ Path parameters:
 ```sh
 POST https://katapultpro.com/api/v3/users/{user_id}/active_state
 ```
-
-**Average token cost:** 1
 
 Sets the active state for a specific user. Sets `source` to `api` and `last_updated` to the current server time. Returns the new active state. Requires extended API access and a feature flag. The caller must either be the user being updated or a company admin (otherwise 403 `forbidden`); the target user must exist (otherwise 404 `not_found`). Note that the target user's client only visually applies the new state if they have opted in to `allow_api_active_state` in their account settings — the first API-driven change that would move their view prompts them to accept or deny. A job `path` (`jobs/{job_id}`) switches every open tab on `page` to that job; add `current_job_id` to switch only the tabs that have that job open.
 

@@ -11,22 +11,20 @@ a section — see [Complex & codependent parameters](../concepts/complex-paramet
 <!-- BEGIN GENERATED: Sections -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/jobs/{job_id}/connections/{connection_id}/sections`](#get-all-sections-on-a-connection) | 1 | Get all sections on a connection |
-| `POST` | [`/jobs/{job_id}/connections/{connection_id}/sections`](#create-a-section) | 17 | Create a section |
-| `GET` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}`](#get-a-section) | 1 | Get a section |
-| `POST` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}`](#update-a-section) | 16 | Update a section |
-| `DELETE` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}`](#delete-a-section) | 5920 | Delete a section |
-| `POST` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}/photos`](#upload-a-photo-to-a-section) | 3 | Upload a photo to a section |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/jobs/{job_id}/connections/{connection_id}/sections`](#get-all-sections-on-a-connection) | Get all sections on a connection |
+| `POST` | [`/jobs/{job_id}/connections/{connection_id}/sections`](#create-a-section) | Create a section |
+| `GET` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}`](#get-a-section) | Get a section |
+| `POST` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}`](#update-a-section) | Update a section |
+| `DELETE` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}`](#delete-a-section) | Delete a section |
+| `POST` | [`/jobs/{job_id}/connections/{connection_id}/sections/{section_id}/photos`](#upload-a-photo-to-a-section) | Upload a photo to a section |
 
 ### Get all sections on a connection
 
 ```sh
 GET https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}/sections
 ```
-
-**Average token cost:** 1
 
 Path parameters:
 
@@ -39,16 +37,14 @@ Query parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `include_mr_directives` | `true` \| `false` | If `"true"`, add an `mr_directives` object to each returned node/section holding a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
-| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, add an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
+| `include_mr_directives` | `true` \| `false` | If `"true"`, adds an `mr_directives` object to each returned node or section with a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives=true` may make the call very expensive. |
+| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, adds an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives_by_company=true` may make the call very expensive. |
 
 ### Create a section
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}/sections
 ```
-
-**Average token cost:** 17
 
 Path parameters:
 
@@ -73,8 +69,6 @@ Body fields:
 GET https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}/sections/{section_id}
 ```
 
-**Average token cost:** 1
-
 Path parameters:
 
 | Parameter | Type | Description |
@@ -87,16 +81,14 @@ Query parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `include_mr_directives` | `true` \| `false` | If `"true"`, add an `mr_directives` object to each returned node/section holding a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
-| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, add an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
+| `include_mr_directives` | `true` \| `false` | If `"true"`, adds an `mr_directives` object to each returned node or section with a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives=true` may make the call very expensive. |
+| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, adds an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives_by_company=true` may make the call very expensive. |
 
 ### Update a section
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}/sections/{section_id}
 ```
-
-**Average token cost:** 16
 
 Path parameters:
 
@@ -128,8 +120,6 @@ Body fields:
 DELETE https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}/sections/{section_id}
 ```
 
-**Average token cost:** 5920
-
 Path parameters:
 
 | Parameter | Type | Description |
@@ -138,13 +128,13 @@ Path parameters:
 | `connection_id` | string | Id of the connection. |
 | `section_id` | string | Id of the section. |
 
+**Cost guidance:** Deleting a section from a job with many photos can be expensive.
+
 ### Upload a photo to a section
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/connections/{connection_id}/sections/{section_id}/photos
 ```
-
-**Average token cost:** 3
 
 Uploads a JPEG and associates it to the specified section.
 

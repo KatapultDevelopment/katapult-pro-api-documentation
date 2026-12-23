@@ -17,18 +17,16 @@ Full-model vs `paths` fetches differ in both behavior and cost — see
 <!-- BEGIN GENERATED: Models -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/models`](#get-model-options) | 2 | Get model options |
-| `GET` | [`/models/{modelKey}`](#get-model-data) | 394 | Get model data |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/models`](#get-model-options) | Get model options |
+| `GET` | [`/models/{modelKey}`](#get-model-data) | Get model data |
 
 ### Get model options
 
 ```sh
 GET https://katapultpro.com/api/v3/models
 ```
-
-**Average token cost:** 2
 
 Returns the caller's available model keys/options.
 
@@ -37,8 +35,6 @@ Returns the caller's available model keys/options.
 ```sh
 GET https://katapultpro.com/api/v3/models/{modelKey}
 ```
-
-**Average token cost:** 394
 
 Returns model data. With `paths`, only the requested sub-paths are returned (maximum 10 paths), so the request's cost scales with how much data those paths contain. With no `paths`, the full model is returned — this requires extended API access (otherwise 403 `extended_access_required`) and, since extended access is off in production, is unavailable on katapultpro.com; request `paths` instead. See `../rate-limits.md` and `../reference/restricted.md`.
 
@@ -53,5 +49,7 @@ Query parameters:
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `paths` | string | Comma-separated list of sub-paths to return (maximum 10). |
+
+**Cost guidance:** Use `paths` to request only the model fields you need instead of fetching the full model. Fetching a full model is very expensive.
 
 <!-- END GENERATED: Models -->

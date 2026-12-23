@@ -5,22 +5,20 @@ Nodes within a job.
 <!-- BEGIN GENERATED: Nodes -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/jobs/{job_id}/nodes`](#get-all-nodes) | 138 | Get all nodes |
-| `POST` | [`/jobs/{job_id}/nodes`](#create-a-node) | 15 | Create a node |
-| `GET` | [`/jobs/{job_id}/nodes/{node_id}`](#get-a-node) | 1 | Get a node |
-| `POST` | [`/jobs/{job_id}/nodes/{node_id}`](#update-a-node) | 40 | Update a node |
-| `DELETE` | [`/jobs/{job_id}/nodes/{node_id}`](#delete-a-node) | 4933 | Delete a node |
-| `POST` | [`/jobs/{job_id}/nodes/{node_id}/photos`](#upload-a-photo-to-a-node) | 5 | Upload a photo to a node |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/jobs/{job_id}/nodes`](#get-all-nodes) | Get all nodes |
+| `POST` | [`/jobs/{job_id}/nodes`](#create-a-node) | Create a node |
+| `GET` | [`/jobs/{job_id}/nodes/{node_id}`](#get-a-node) | Get a node |
+| `POST` | [`/jobs/{job_id}/nodes/{node_id}`](#update-a-node) | Update a node |
+| `DELETE` | [`/jobs/{job_id}/nodes/{node_id}`](#delete-a-node) | Delete a node |
+| `POST` | [`/jobs/{job_id}/nodes/{node_id}/photos`](#upload-a-photo-to-a-node) | Upload a photo to a node |
 
 ### Get all nodes
 
 ```sh
 GET https://katapultpro.com/api/v3/jobs/{job_id}/nodes
 ```
-
-**Average token cost:** 138
 
 Gets all nodes in the job. Results are ordered by `last_updated` descending (most recent first); each node includes a `last_updated` timestamp when one is available. Use `last_updated` to fetch only nodes changed since a given time, and `limit` to cap the result count.
 
@@ -36,16 +34,16 @@ Query parameters:
 | --- | --- | --- |
 | `last_updated` | string | ISO-8601 date/time. Returns only records updated **strictly after** this time. Results are ordered by `last_updated` descending (most recent first). Invalid values return `invalid_request`. |
 | `limit` | integer | Maximum number of records to return (positive integer; no upper cap). Invalid values return `invalid_request`. |
-| `include_mr_directives` | `true` \| `false` | If `"true"`, add an `mr_directives` object to each returned node/section holding a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
-| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, add an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
+| `include_mr_directives` | `true` \| `false` | If `"true"`, adds an `mr_directives` object to each returned node or section with a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives=true` may make the call very expensive. |
+| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, adds an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives_by_company=true` may make the call very expensive. |
+
+**Cost guidance:** For a low-cost incremental list, pair a recent `last_updated` with a small `limit`. A small `limit` alone does not guarantee a cheaper call.
 
 ### Create a node
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/nodes
 ```
-
-**Average token cost:** 15
 
 Path parameters:
 
@@ -68,8 +66,6 @@ Body fields:
 GET https://katapultpro.com/api/v3/jobs/{job_id}/nodes/{node_id}
 ```
 
-**Average token cost:** 1
-
 Path parameters:
 
 | Parameter | Type | Description |
@@ -81,16 +77,14 @@ Query parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `include_mr_directives` | `true` \| `false` | If `"true"`, add an `mr_directives` object to each returned node/section holding a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
-| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, add an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). |
+| `include_mr_directives` | `true` \| `false` | If `"true"`, adds an `mr_directives` object to each returned node or section with a single combined make ready summary string (`{ "make_ready_notes": "..." }`). Mutually exclusive with `include_mr_directives_by_company` — sending both `"true"` returns `invalid_request`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives=true` may make the call very expensive. |
+| `include_mr_directives_by_company` | `true` \| `false` | If `"true"`, adds an `mr_directives` object keyed by company name: make ready notes bucketed per company (notes with no company under `Unassigned`), plus a `proposed_attachment` key for proposed-attachment notes when any apply. Mutually exclusive with `include_mr_directives`. See [Make ready directives](../concepts/complex-parameters.md#make-ready-directives). Note that including `include_mr_directives_by_company=true` may make the call very expensive. |
 
 ### Update a node
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/nodes/{node_id}
 ```
-
-**Average token cost:** 40
 
 Updates the node. If the node does not exist, it is created with the specified id (must meet the resource ID requirements) unless `onlyIfExists=true`.
 
@@ -123,8 +117,6 @@ Body fields:
 DELETE https://katapultpro.com/api/v3/jobs/{job_id}/nodes/{node_id}
 ```
 
-**Average token cost:** 4933
-
 Path parameters:
 
 | Parameter | Type | Description |
@@ -132,13 +124,13 @@ Path parameters:
 | `job_id` | string | Id of the job. |
 | `node_id` | string | Id of the node. |
 
+**Cost guidance:** Deleting a node from a job with many connections or photos can be expensive.
+
 ### Upload a photo to a node
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/nodes/{node_id}/photos
 ```
-
-**Average token cost:** 5
 
 Uploads a JPEG and associates it to the specified node.
 

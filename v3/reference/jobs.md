@@ -5,23 +5,21 @@ Create, read, update, and archive jobs.
 <!-- BEGIN GENERATED: Jobs -->
 <!-- Do not edit by hand. Generated from ../openapi.yaml by `npm run docs:gen:md`. -->
 
-| Method | Endpoint | Average token cost | Description |
-| --- | --- | --- | --- |
-| `GET` | [`/jobs`](#list-all-jobs) | 2014 | List all jobs |
-| `POST` | [`/jobs`](#create-a-job) | 17 | Create a job |
-| `GET` | [`/jobs/{job_id}`](#get-a-job-partial-data) | 3 | Get a job (partial data) |
-| `POST` | [`/jobs/{job_id}`](#update-a-job) | 49 | Update a job |
-| `POST` | [`/jobs/{job_id}/raw`](#raw-job-write) 🔒 | Variable | Raw job write |
-| `GET` | [`/jobs/{job_id}/status`](#get-job-status) | 1 | Get job status |
-| `POST` | [`/jobs/{job_id}/status`](#update-job-status) | 1 | Update job status |
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | [`/jobs`](#list-all-jobs) | List all jobs |
+| `POST` | [`/jobs`](#create-a-job) | Create a job |
+| `GET` | [`/jobs/{job_id}`](#get-a-job-partial-data) | Get a job (partial data) |
+| `POST` | [`/jobs/{job_id}`](#update-a-job) | Update a job |
+| `POST` | [`/jobs/{job_id}/raw`](#raw-job-write) 🔒 | Raw job write |
+| `GET` | [`/jobs/{job_id}/status`](#get-job-status) | Get job status |
+| `POST` | [`/jobs/{job_id}/status`](#update-job-status) | Update job status |
 
 ### List all jobs
 
 ```sh
 GET https://katapultpro.com/api/v3/jobs
 ```
-
-**Average token cost:** 2014
 
 Gets a list of jobs accessible to the requester. List entries do not contain full job data. Results are ordered by `last_updated` descending (most recent first); each entry includes a `last_updated` timestamp when one is available. Use `last_updated` to fetch only jobs changed since a given time, and `limit` to cap the result count.
 
@@ -35,13 +33,13 @@ Query parameters:
 | `last_updated` | string | ISO-8601 date/time. Returns only records updated **strictly after** this time. Results are ordered by `last_updated` descending (most recent first). Invalid values return `invalid_request`. |
 | `limit` | integer | Maximum number of records to return (positive integer; no upper cap). Invalid values return `invalid_request`. |
 
+**Cost guidance:** An unfiltered list can be expensive. For a low-cost incremental list, pair a recent `last_updated` with a small `limit`. Set `list=true` if you only need lightweight entries. A small `limit` alone does not guarantee a cheaper call.
+
 ### Create a job
 
 ```sh
 POST https://katapultpro.com/api/v3/jobs
 ```
-
-**Average token cost:** 17
 
 Body fields:
 
@@ -59,8 +57,6 @@ Body fields:
 ```sh
 GET https://katapultpro.com/api/v3/jobs/{job_id}
 ```
-
-**Average token cost:** 3
 
 Gets partial job data for the specified job.
 
@@ -81,8 +77,6 @@ Query parameters:
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}
 ```
-
-**Average token cost:** 49
 
 Path parameters:
 
@@ -109,9 +103,7 @@ Body fields:
 POST https://katapultpro.com/api/v3/jobs/{job_id}/raw
 ```
 
-**Average token cost:** Variable
-
-**Restricted — requires extended API access, which is disabled in production.** Writes raw path/value data directly to a job. The token cost varies with how much data is written. **Warning:** data is written as-is; you are responsible for ensuring it is correct and preserves data integrity. The only automatic guarantee is that map styles are updated to reflect the new data. Body keys are job-relative paths (e.g. `nodes/{node_id}` or `nodes` for a full replace); values are written as-is, with `null` deleting a path. Allowed top-level keys: `nodes`, `connections`, `photos`, `photo_summary`, `files`, `traces`, `compatible_units`, `warning_reports`. Reserved keys (`metadata`, `name`, `model`, `map_styles`, `sharing`) must use the non-raw update endpoint. See `../reference/restricted.md`.
+**Restricted — requires extended API access, which is disabled in production.** Writes raw path/value data directly to a job. **Warning:** data is written as-is; you are responsible for ensuring it is correct and preserves data integrity. The only automatic guarantee is that map styles are updated to reflect the new data. Body keys are job-relative paths (e.g. `nodes/{node_id}` or `nodes` for a full replace); values are written as-is, with `null` deleting a path. Allowed top-level keys: `nodes`, `connections`, `photos`, `photo_summary`, `files`, `traces`, `compatible_units`, `warning_reports`. Reserved keys (`metadata`, `name`, `model`, `map_styles`, `sharing`) must use the non-raw update endpoint. See `../reference/restricted.md`.
 
 Path parameters:
 
@@ -127,8 +119,6 @@ Request body: free-form JSON object (see endpoint description).
 GET https://katapultpro.com/api/v3/jobs/{job_id}/status
 ```
 
-**Average token cost:** 1
-
 Path parameters:
 
 | Parameter | Type | Description |
@@ -140,8 +130,6 @@ Path parameters:
 ```sh
 POST https://katapultpro.com/api/v3/jobs/{job_id}/status
 ```
-
-**Average token cost:** 1
 
 Updates a job's status. Set `status` to `archived` to archive the job, or `active` to restore an archived job.
 

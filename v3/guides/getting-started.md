@@ -125,7 +125,7 @@ before large jobs. Some errors rejected before normal route handling, such as
 authentication failures, may omit token metadata. The monthly-limit error
 includes the relevant company balance and limit details.
 
-See [Rate Limits & Tokens](../rate-limits.md) for average token costs,
+See [Rate Limits & Tokens](../rate-limits.md) for token cost guidance,
 refill behavior, and client guidance.
 
 ## Where to go next

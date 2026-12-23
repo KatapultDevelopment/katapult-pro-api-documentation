@@ -121,10 +121,9 @@ function collectOps(tagName) {
  * "reference/jobs.md#anchor" (cross-page, used in the README index).
  */
 function summaryRow(p, method, op, hrefBase = '') {
-  const cost = op['x-average-token-cost'];
   const restricted = op['x-restricted'] ? ' 🔒' : '';
   const href = `${hrefBase}#${anchor(op.summary)}`;
-  return `| \`${method.toUpperCase()}\` | [\`${p}\`](${href})${restricted} | ${esc(cost)} | ${esc(op.summary)} |`;
+  return `| \`${method.toUpperCase()}\` | [\`${p}\`](${href})${restricted} | ${esc(op.summary)} |`;
 }
 
 /** Build the generated markdown block for one tag. */
@@ -135,8 +134,8 @@ function buildTagMarkdown(tagName) {
   const lines = [];
 
   // Summary table
-  lines.push('| Method | Endpoint | Average token cost | Description |');
-  lines.push('| --- | --- | --- | --- |');
+  lines.push('| Method | Endpoint | Description |');
+  lines.push('| --- | --- | --- |');
   for (const { p, method, op } of ops) {
     lines.push(summaryRow(p, method, op));
   }
@@ -155,8 +154,6 @@ function buildTagMarkdown(tagName) {
     lines.push('```sh');
     lines.push(`${method.toUpperCase()} ${BASE_URL}${p}`);
     lines.push('```');
-    lines.push('');
-    lines.push(`**Average token cost:** ${esc(op['x-average-token-cost'])}`);
     lines.push('');
     if (op.description) {
       lines.push(esc(op.description));
@@ -206,6 +203,10 @@ function buildTagMarkdown(tagName) {
         }
       }
     }
+    if (op['x-token-cost-guidance']) {
+      lines.push(`**Cost guidance:** ${esc(op['x-token-cost-guidance'])}`);
+      lines.push('');
+    }
   }
 
   return lines.join('\n').trimEnd();
@@ -225,8 +226,8 @@ function buildEndpointIndex() {
     if (ops.length === 0) continue;
     lines.push(`### [${tagName}](reference/${slug}.md)`);
     lines.push('');
-    lines.push('| Method | Endpoint | Average token cost | Description |');
-    lines.push('| --- | --- | --- | --- |');
+    lines.push('| Method | Endpoint | Description |');
+    lines.push('| --- | --- | --- |');
     for (const { p, method, op } of ops) {
       lines.push(summaryRow(p, method, op, `reference/${slug}.md`));
     }
