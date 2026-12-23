@@ -1,22 +1,19 @@
 # Katapult Pro V2 Documentation
 
-> ## 🚀 A newer API is available — use [Katapult Pro API v3](../v3/README.md)
+> ## API v2 is deprecated effective January 1, 2027
 >
-> **v3 is the actively developed, recommended API for all new integrations.**
-> v2 remains supported as a legacy version but is no longer receiving new
-> features. Compared with v2, v3 adds:
+> Existing integrations can continue to use v2, but v2 is no longer receiving
+> new features. Use [Katapult Pro API v3](../v3/README.md) for new integrations
+> and see the [v3 getting-started guide](../v3/guides/getting-started.md) to
+> begin migrating existing integrations. Compared with v2, v3 adds:
 >
-> - A **per-minute token bucket** with a token balance (`meta`) — instead of
->   v2's fixed throttle. Both versions use the same per-call token charges and
->   share the enforced company monthly token limit. See
->   [Rate Limits & Tokens](../v3/rate-limits.md).
-> - **Consistent success/error envelopes** (`status` / `data` / `meta`, with
->   typed error `type`s) that are easier and more reliable to parse.
-> - **Granular per-entity REST endpoints** for nodes, connections, sections, and
->   photos — create, update, and delete individual items without rewriting whole
->   jobs.
+> - **Targeted endpoints** for individual nodes, connections, sections, and
+>   photos, so you can work with just the resources you need instead of the
+>   entire job.
 > - **New resources** not available in v2: photo elements, calibration anchors,
 >   traces, models, and users.
+> - **Consistent success/error envelopes** (`status` / `data` / `meta`, with
+>   typed error `type`s) that are easier and more reliable to parse.
 > - A machine-readable **[OpenAPI 3.1 spec](../v3/openapi.yaml)**, plus **Node and
 >   Python examples** and a **Postman collection**.
 >
